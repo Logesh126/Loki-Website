@@ -142,7 +142,6 @@
        frame.height='175';
        frame.setAttribute('frameborder','0');
        frame.setAttribute('allow','autoplay *; encrypted-media *; fullscreen *; clipboard-write');
-       frame.setAttribute('sandbox','allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
        frame.setAttribute('loading','eager');
        panel.querySelector('.apple-music-embed-host').appendChild(frame);
      }
