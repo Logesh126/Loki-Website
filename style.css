@@ -1476,17 +1476,3 @@ a:hover{color:#9d83e9}
 .noir-hero.gotham-hero .gotham-moon,.noir-hero.gotham-hero .gotham-bat,.noir-hero.gotham-hero .gotham-beam,.noir-hero.gotham-hero .gotham-skyline,.noir-hero.gotham-hero .gotham-rooftop,.noir-hero.gotham-hero .gotham-fog{display:none!important}
 .noir-hero.gotham-hero .noir-vignette{pointer-events:none;background:linear-gradient(90deg,rgba(0,8,7,.35),transparent 65%),linear-gradient(0deg,rgba(0,5,4,.42),transparent 45%)}
 .noir-hero.gotham-hero .noir-accent{color:#a6e6b0;text-shadow:0 0 24px rgba(61,255,125,.45)}
-
-/* Selected Loki city artwork — full-bleed cinematic hero */
-.noir-hero.gotham-hero .noir-city{
-  position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;
-  background:#020706 url('/loki-asgard-hero.webp') center 43% / cover no-repeat!important;
-}
-.noir-hero.gotham-hero .noir-city>*{display:none!important}
-.noir-hero.gotham-hero .noir-vignette{
-  z-index:2!important;pointer-events:none!important;
-  background:linear-gradient(90deg,rgba(0,5,5,.48),rgba(0,5,5,.08) 72%),linear-gradient(0deg,rgba(0,5,5,.52),transparent 54%)!important;
-}
-@media(max-width:700px){
- .noir-hero.gotham-hero .noir-city{background-position:center center!important}
-}
