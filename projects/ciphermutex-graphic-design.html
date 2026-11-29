@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Graphic Design — CipherMutex | Logesh</title>
-<meta name="description" content="Explore deduplicated CipherMutex posters, carousels, social media posts and visiting cards. 199 unique works in four collections.">
+<meta name="description" content="CipherMutex graphic design portfolio: posters, campaign ads, carousels, social posts, visiting cards and other visual creatives.">
 <link rel="canonical" href="https://logeshms.vercel.app/projects/ciphermutex-graphic-design.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,13 +105,13 @@
 <a class="back" href="ciphermutex.html">← Back to CipherMutex</a>
 <p class="eyebrow">CipherMutex / Graphic Design</p>
 <h1>Graphic Design</h1>
-<p class="lede">A curated collection of CipherMutex visual work — original posters, carousels, social posts and visiting cards, with repeated exports removed.</p>
+<p class="lede">A complete visual archive of CipherMutex — posters, campaign ads, carousels, social posts, visiting cards and additional graphic creatives, organised by format.</p>
 <div class="facts"><div><label>Client</label><b>CipherMutex</b></div><div><label>Discipline</label><b>Graphic Design</b></div><div><label>Collection</label><b>199 unique works · 4 collections</b></div><div><label>Role</label><b>Design</b></div></div>
 </section>
 <section class="project-gallery" aria-label="Graphic Design gallery">
 <div class="graphic-archive-heading">
   <div><p class="eyebrow">The creative archive</p><h2>Explore the archive</h2></div>
-  <p class="graphic-archive-total"><strong id="graphic-total">199</strong><span>catalogued works</span></p>
+  <p class="graphic-archive-total"><strong id="graphic-total">301</strong><span>catalogued works</span></p>
  </div>
  <nav class="graphic-category-nav" id="graphic-category-nav" aria-label="Graphic design categories">
   <p class="loading">Organising the collection…</p>
@@ -122,91 +122,53 @@
 <footer><span>© 2026 · Designed by Logesh</span><a href="#top">Back to top ↑</a></footer>
 <script>
 (async()=>{
- const root='../gallery-data.json';
- const out=document.querySelector('#category-gallery');
- const nav=document.querySelector('#graphic-category-nav');
- const total=document.querySelector('#graphic-total');
+ const root='../gallery-data.json',out=document.querySelector('#category-gallery'),nav=document.querySelector('#graphic-category-nav'),total=document.querySelector('#graphic-total');
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let allCards=[],currentIndex=0,lightbox;
  try{
-  const response=await fetch(root);
-  if(!response.ok)throw new Error('Gallery data unavailable');
+  const response=await fetch(root);if(!response.ok)throw Error('Gallery data unavailable');
   const all=await response.json();
   const graphic=all.filter(x=>x.project==='ciphermutex'&&x.category==='Graphic Design'&&Array.isArray(x.pages)&&x.pages.length);
   const visiting=all.filter(x=>x.project==='ciphermutex'&&x.category==='Visiting Cards'&&Array.isArray(x.pages)&&x.pages.length);
-  const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+  const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'}),used=new Set();
+  const take=(items,id,title,short,tag,description)=>({id,title,short,tag,description,items:items.filter(x=>{const k=x.pages[0];if(used.has(k))return false;used.add(k);return true;})});
   const definitions=[
-   {id:'posters',title:'Posters & Announcements',short:'Posters',tag:'POSTER',description:'Standalone promotional posters, service announcements, hiring creatives and campaign artwork.',items:graphic.filter(x=>/poster/i.test((x.name||'')+' '+(x.file||'')))},
-   {id:'carousels',title:'Carousels',short:'Carousels',tag:'CAROUSEL',description:'Multi-slide social campaigns, service explainers, brand stories and educational carousel designs.',items:graphic.filter(x=>/carousel/i.test((x.name||'')+' '+(x.file||'')))},
-   {id:'visiting-cards',title:'Visiting Cards',short:'Visiting cards',tag:'PRINT / IDENTITY',description:'Four distinct CipherMutex business-card designs, grouped separately from posters and social campaigns.',items:visiting},
-   {id:'social-posts',title:'Static Social Posts',short:'Social posts',tag:'SOCIAL POST',description:'Single-frame Instagram posts and social communication pieces.',items:graphic.filter(x=>/instagram post/i.test((x.name||'')+' '+(x.file||'')))}
+   take(graphic.filter(x=>/poster|diwali instagram campaign/i.test((x.name||'')+' '+(x.file||''))),'posters','Posters & Campaign Ads','Posters','POSTER / CAMPAIGN','Promotional posters, branding posters, service campaigns and Instagram ad creatives.'),
+   take(graphic.filter(x=>/carousel/i.test((x.name||'')+' '+(x.file||''))),'carousels','Carousels','Carousels','CAROUSEL','Multi-slide social campaigns, service explainers and brand storytelling.'),
+   {id:'visiting-cards',title:'Visiting Cards',short:'Visiting cards',tag:'PRINT / IDENTITY',description:'Business-card designs, including front and back artwork.',items:visiting},
+   take(graphic.filter(x=>/instagram post/i.test((x.name||'')+' '+(x.file||''))),'social-posts','Static Social Posts','Social posts','SOCIAL POST','Single-frame social media and Instagram communication.'),
+   take(graphic,'other-graphics','Other Graphic Work','Other graphics','GRAPHIC DESIGN','Additional visual design work, supporting campaign assets and creative explorations.')
   ];
-  const assigned=definitions.reduce((sum,g)=>sum+g.items.length,0);
-  if(assigned!==graphic.length+visiting.length)throw new Error('Some items are not classified into a collection');
+  const displayed=definitions.reduce((sum,g)=>sum+g.items.length,0);
+  if(displayed!==graphic.length+visiting.length)throw Error('Some artwork has not been assigned to a collection');
   definitions.forEach(g=>g.items.sort((a,b)=>collator.compare(a.name||'',b.name||'')));
-  total.textContent=String(assigned);
+  total.textContent=String(displayed);
   nav.innerHTML=definitions.map(g=>'<a href="#cm-'+g.id+'" class="graphic-category-link"><span>'+safe(g.short)+'</span><b>'+String(g.items.length).padStart(2,'0')+'</b></a>').join('');
   allCards=definitions.flatMap(g=>g.items.map(item=>({item,category:g})));
-  let globalIndex=0;
-  out.innerHTML=definitions.map((g,groupIndex)=>{
+  let index=0;
+  out.innerHTML=definitions.map((g,gi)=>{
    const cards=g.items.map(item=>{
-    const i=globalIndex++;
-    const isCarousel=g.id==='carousels';
-    const isVisiting=g.id==='visiting-cards';
-    const isSocial=g.id==='social-posts';
-    const imagePath='../'+String(item.pages[0]).replace(/^\.\//,'');
-    return '<figure class="cm-design-card '+(isCarousel?'is-carousel ':isVisiting?'is-visiting-card ':isSocial?'is-static-post ':'is-poster')+'">'+
-      '<button type="button" class="cm-design-image" data-index="'+i+'" aria-label="Open '+safe(item.name||'design')+' full size">'+
-       '<img src="'+safe(imagePath)+'" alt="'+safe(item.name||'CipherMutex design')+'" loading="lazy" decoding="async">'+
-       '<span class="cm-image-view">View artwork ↗</span>'+
-      '</button>'+
-      '<figcaption><span class="cm-design-type">'+safe(g.tag)+'</span><strong>'+safe(item.name||'Selected design')+'</strong><small>'+safe(item.file||item.source||'CipherMutex design archive')+'</small></figcaption>'+
-     '</figure>';
+    const i=index++,cls=g.id==='carousels'?'is-carousel':g.id==='visiting-cards'?'is-visiting-card':g.id==='social-posts'?'is-static-post':'is-poster';
+    const src='../'+String(item.pages[0]).replace(/^\.\//,'');
+    return '<figure class="cm-design-card '+cls+'"><button type="button" class="cm-design-image" data-index="'+i+'" aria-label="Open '+safe(item.name||'design')+' full size"><img src="'+safe(src)+'" alt="'+safe(item.name||'CipherMutex design')+'" loading="lazy" decoding="async"><span class="cm-image-view">View artwork ↗</span></button><figcaption><span class="cm-design-type">'+safe(g.tag)+'</span><strong>'+safe(item.name||'Selected design')+'</strong><small>'+safe(item.file||item.source||'CipherMutex design archive')+'</small></figcaption></figure>';
    }).join('');
-   return '<section class="cm-work-category" id="cm-'+g.id+'" aria-labelledby="cm-title-'+g.id+'">'+
-    '<header class="cm-category-heading"><div><p class="eyebrow">'+String(groupIndex+1).padStart(2,'0')+' / CIPHERMUTEX GRAPHIC DESIGN</p><h3 id="cm-title-'+g.id+'">'+safe(g.title)+'</h3><p>'+safe(g.description)+'</p></div><span class="cm-category-count">'+String(g.items.length).padStart(2,'0')+' <small>works</small></span></header>'+
-    '<div class="cm-design-grid">'+cards+'</div>'+
-   '</section>';
+   return '<section class="cm-work-category" id="cm-'+g.id+'" aria-labelledby="cm-title-'+g.id+'"><header class="cm-category-heading"><div><p class="eyebrow">'+String(gi+1).padStart(2,'0')+' / CIPHERMUTEX GRAPHIC DESIGN</p><h3 id="cm-title-'+g.id+'">'+safe(g.title)+'</h3><p>'+safe(g.description)+'</p></div><span class="cm-category-count">'+String(g.items.length).padStart(2,'0')+' <small>works</small></span></header><div class="cm-design-grid">'+cards+'</div></section>';
   }).join('');
-
-  lightbox=document.createElement('div');
-  lightbox.className='cm-design-lightbox';
-  lightbox.setAttribute('role','dialog');
-  lightbox.setAttribute('aria-modal','true');
-  lightbox.setAttribute('aria-label','Graphic design preview');
-  lightbox.setAttribute('aria-hidden','true');
+  lightbox=document.createElement('div');lightbox.className='cm-design-lightbox';lightbox.setAttribute('role','dialog');lightbox.setAttribute('aria-modal','true');lightbox.setAttribute('aria-label','Graphic design preview');lightbox.setAttribute('aria-hidden','true');
   lightbox.innerHTML='<button class="cm-lightbox-close" type="button" aria-label="Close preview">×</button><button class="cm-lightbox-prev" type="button" aria-label="Previous design">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="cm-lightbox-next" type="button" aria-label="Next design">›</button><span class="cm-lightbox-counter"></span>';
   document.body.append(lightbox);
-  const preview=lightbox.querySelector('img');
-  const caption=lightbox.querySelector('figcaption');
-  const counter=lightbox.querySelector('.cm-lightbox-counter');
+  const preview=lightbox.querySelector('img'),caption=lightbox.querySelector('figcaption'),counter=lightbox.querySelector('.cm-lightbox-counter');
   const close=()=>{lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true')};
-  const show=index=>{
-   currentIndex=(index+allCards.length)%allCards.length;
-   const current=allCards[currentIndex];
-   preview.src='../'+String(current.item.pages[0]).replace(/^\.\//,'');
-   preview.alt=current.item.name||'CipherMutex design';
-   caption.textContent=(current.item.name||'Selected design')+' · '+current.category.title;
-   counter.textContent=String(currentIndex+1).padStart(3,'0')+' / '+String(allCards.length).padStart(3,'0');
-  };
-  const open=index=>{show(index);lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');lightbox.querySelector('.cm-lightbox-close').focus()};
-  out.querySelectorAll('[data-index]').forEach(button=>button.addEventListener('click',()=>open(Number(button.dataset.index))));
+  const show=i=>{currentIndex=(i+allCards.length)%allCards.length;const c=allCards[currentIndex];preview.src='../'+String(c.item.pages[0]).replace(/^\.\//,'');preview.alt=c.item.name||'CipherMutex design';caption.textContent=(c.item.name||'Selected design')+' · '+c.category.title;counter.textContent=String(currentIndex+1).padStart(3,'0')+' / '+String(allCards.length).padStart(3,'0')};
+  const open=i=>{show(i);lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');lightbox.querySelector('.cm-lightbox-close').focus()};
+  out.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>open(Number(b.dataset.index))));
   lightbox.querySelector('.cm-lightbox-close').addEventListener('click',close);
   lightbox.querySelector('.cm-lightbox-prev').addEventListener('click',()=>show(currentIndex-1));
   lightbox.querySelector('.cm-lightbox-next').addEventListener('click',()=>show(currentIndex+1));
   lightbox.addEventListener('click',e=>{if(e.target===lightbox)close()});
-  document.addEventListener('keydown',e=>{
-   if(!lightbox.classList.contains('open'))return;
-   if(e.key==='Escape')close();
-   if(e.key==='ArrowRight')show(currentIndex+1);
-   if(e.key==='ArrowLeft')show(currentIndex-1);
-  });
- }catch(error){
-  console.error('CipherMutex graphic design gallery:',error);
-  out.innerHTML='<p class="empty">The design archive could not be loaded. Please refresh and try again.</p>';
-  nav.innerHTML='';
- }
+  document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(currentIndex+1);if(e.key==='ArrowLeft')show(currentIndex-1)});
+ }catch(error){console.error('CipherMutex graphic design gallery:',error);out.innerHTML='<p class="empty">The design archive could not be loaded. Please refresh and try again.</p>';nav.innerHTML='';}
 })();
 document.querySelectorAll('.mobile-menu-toggle').forEach(b=>b.addEventListener('click',()=>{const n=b.parentElement.querySelector('.mobile-nav-links');const open=n.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu');b.textContent=open?'×':'☰'}));
-</script>>>
+</script>>>>
 </body></html>
