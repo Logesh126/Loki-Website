@@ -117,27 +117,70 @@
 
 
  
- // Original generated cinematic hero score (instrumental).
+ // Loki Green Theme — official embedded track, started only after the visitor clicks.
  const scoreButton=document.querySelector('.noir-audio-toggle');
  if(scoreButton){
-   const scoreAudio=new Audio('https://gcdn.picsart.com/editing-temp/fd89f5fe-5c80-412c-ac67-08473781b254.mp3');
-   scoreAudio.loop=true;
-   scoreAudio.preload='none';
-   scoreAudio.volume=0.88;
-   const setState=playing=>{
-     scoreButton.setAttribute('aria-pressed',String(playing));
-     scoreButton.setAttribute('aria-label',playing?'Pause cinematic soundtrack':'Play cinematic soundtrack');
-     scoreButton.title=playing?'Pause cinematic soundtrack':'Play cinematic soundtrack';
+   const hero=document.querySelector('.noir-hero');
+   let musicPanel=null;
+   const videoId='yV_76cm2BWU';
+   const setState=active=>{
+     scoreButton.setAttribute('aria-pressed',String(active));
+     scoreButton.setAttribute('aria-label',active?'Stop Loki Green Theme':'Play Loki Green Theme');
+     scoreButton.title=active?'Stop Loki Green Theme':'Play Loki Green Theme';
    };
-   scoreAudio.addEventListener('error',()=>{setState(false);});
-   scoreButton.addEventListener('click',async()=>{
-     try{
-       if(scoreAudio.paused){await scoreAudio.play();setState(true);}
-       else{scoreAudio.pause();setState(false);}
-     }catch(error){setState(false);}
+   const stopTheme=()=>{
+     if(musicPanel){
+       const frame=musicPanel.querySelector('iframe');
+       if(frame)frame.src='about:blank';
+       musicPanel.remove();
+       musicPanel=null;
+     }
+     setState(false);
+   };
+   const playTheme=()=>{
+     if(!hero)return;
+     musicPanel=document.createElement('div');
+     musicPanel.className='noir-audio-player';
+     musicPanel.setAttribute('role','region');
+     musicPanel.setAttribute('aria-label','Loki Green Theme music player');
+     const heading=document.createElement('div');
+     heading.className='noir-audio-player-heading';
+     const copy=document.createElement('div');
+     copy.className='noir-audio-player-copy';
+     const title=document.createElement('strong');
+     title.textContent='Loki Green Theme';
+     const artist=document.createElement('span');
+     artist.textContent='Natalie Holt · Official audio';
+     copy.append(title,artist);
+     const close=document.createElement('button');
+     close.type='button';
+     close.className='noir-audio-player-close';
+     close.setAttribute('aria-label','Stop and close Loki theme player');
+     close.textContent='×';
+     close.addEventListener('click',stopTheme);
+     heading.append(copy,close);
+     const frame=document.createElement('iframe');
+     frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&playsinline=1&controls=1&rel=0&modestbranding=1';
+     frame.title='Loki Green Theme by Natalie Holt — official audio';
+     frame.loading='eager';
+     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+     frame.referrerPolicy='strict-origin-when-cross-origin';
+     frame.allowFullscreen=true;
+     const fallback=document.createElement('a');
+     fallback.href='https://www.youtube.com/watch?v='+videoId;
+     fallback.target='_blank';
+     fallback.rel='noopener noreferrer';
+     fallback.textContent='Open track on YouTube ↗';
+     musicPanel.append(heading,frame,fallback);
+     hero.appendChild(musicPanel);
+     setState(true);
+   };
+   scoreButton.addEventListener('click',()=>{
+     if(musicPanel)stopTheme();
+     else playTheme();
    });
-   scoreAudio.addEventListener('ended',()=>setState(false));
-   window.addEventListener('pagehide',()=>{scoreAudio.pause();scoreAudio.src='';},{once:true});
+   window.addEventListener('pagehide',stopTheme,{once:true});
+   setState(false);
  }
 
 
