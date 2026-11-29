@@ -117,25 +117,42 @@
 
 
  
- // Loki Green Theme — Spotify's official in-site Embed API.
+ // Official Apple Music embed for Loki Green Theme.
+ // The hero button opens/closes the on-page player; playback starts from Apple's Play control.
  const scoreButton=document.querySelector('.noir-audio-toggle');
  if(scoreButton){
    const hero=document.querySelector('.noir-hero');
-   const trackUri='spotify:track:5T7DUEeAj0hkMLTzIlDCRz';
-   let panel=null,embedHost=null,controller=null,controllerReady=false;
-   let isPlaying=false,requestPlay=false,apiLoading=false,apiFailed=false;
-   const setState=(playing,label)=>{
-     isPlaying=playing;
-     scoreButton.setAttribute('aria-pressed',String(playing));
-     scoreButton.setAttribute('aria-label',label||(playing?'Pause Loki Green Theme':'Play Loki Green Theme'));
-     scoreButton.title=label||(playing?'Pause Loki Green Theme':'Play Loki Green Theme');
+   let panel=null,frame=null;
+   const setOpen=open=>{
+     scoreButton.setAttribute('aria-expanded',String(open));
+     scoreButton.setAttribute('aria-label',open?'Close Loki Green Theme player':'Open Loki Green Theme player');
+     scoreButton.title=open?'Close Loki Green Theme player':'Open Loki Green Theme player';
+     scoreButton.setAttribute('aria-pressed',String(open));
+     if(panel)panel.classList.toggle('is-open',open);
+     if(!open&&frame){
+       frame.src='about:blank';
+       frame.remove();
+       frame=null;
+     }
+     if(open&&!frame&&panel){
+       frame=document.createElement('iframe');
+       frame.src='https://embed.music.apple.com/us/song/loki-green-theme/1574250179';
+       frame.title='Loki Green Theme by Natalie Holt — Apple Music';
+       frame.width='100%';
+       frame.height='175';
+       frame.setAttribute('frameborder','0');
+       frame.setAttribute('allow','autoplay *; encrypted-media *; fullscreen *; clipboard-write');
+       frame.setAttribute('sandbox','allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
+       frame.setAttribute('loading','eager');
+       panel.querySelector('.apple-music-embed-host').appendChild(frame);
+     }
    };
-   const makePanel=()=>{
-     if(panel)return;
+   const buildPanel=()=>{
+     if(panel||!hero)return;
      panel=document.createElement('div');
      panel.className='noir-audio-player';
      panel.setAttribute('role','region');
-     panel.setAttribute('aria-label','Loki Green Theme in-site music player');
+     panel.setAttribute('aria-label','Loki Green Theme music player');
      const heading=document.createElement('div');
      heading.className='noir-audio-player-heading';
      const copy=document.createElement('div');
@@ -143,88 +160,30 @@
      const title=document.createElement('strong');
      title.textContent='Loki Green Theme';
      const artist=document.createElement('span');
-     artist.textContent='Natalie Holt · Official soundtrack';
+     artist.textContent='Natalie Holt · Official Apple Music player';
      copy.append(title,artist);
      const close=document.createElement('button');
      close.type='button';
      close.className='noir-audio-player-close';
      close.setAttribute('aria-label','Close music player');
      close.textContent='×';
-     close.addEventListener('click',()=>{
-       requestPlay=false;
-       controller?.pause();
-       panel?.classList.remove('is-open');
-       setState(false);
-     });
+     close.addEventListener('click',()=>setOpen(false));
      heading.append(copy,close);
-     embedHost=document.createElement('div');
-     embedHost.className='spotify-embed-host';
-     const status=document.createElement('p');
-     status.className='noir-audio-player-status';
-     status.textContent='Loading official Spotify player…';
-     panel.append(heading,embedHost,status);
-     hero?.appendChild(panel);
+     const host=document.createElement('div');
+     host.className='apple-music-embed-host';
+     const note=document.createElement('p');
+     note.className='noir-audio-player-status';
+     note.textContent='Press Play in the player. Full track requires Apple Music sign-in; otherwise a preview is available.';
+     panel.append(heading,host,note);
+     hero.appendChild(panel);
    };
-   const openPanel=()=>{
-     makePanel();
-     panel?.classList.add('is-open');
-   };
-   const play=()=>{
-     requestPlay=true;
-     openPanel();
-     if(controllerReady&&controller){
-       try{controller.play();}catch(error){setState(false,'Unable to start Loki Green Theme');}
-     }else{
-       setState(false,'Loading Loki Green Theme player');
-     }
-   };
-   const pause=()=>{
-     requestPlay=false;
-     if(controllerReady&&controller){
-       try{controller.pause();}catch(error){}
-     }
-     setState(false);
-   };
-   const initialiseSpotify=()=>{
-     if(apiLoading||controller||apiFailed)return;
-     apiLoading=true;
-     makePanel();
-     const script=document.createElement('script');
-     script.src='https://open.spotify.com/embed/iframe-api/v1';
-     script.async=true;
-     script.onerror=()=>{
-       apiFailed=true;apiLoading=false;
-       const status=panel?.querySelector('.noir-audio-player-status');
-       if(status)status.textContent='Spotify player could not load in this browser.';
-       setState(false,'Spotify player unavailable');
-     };
-     window.onSpotifyIframeApiReady=(IFrameAPI)=>{
-       if(!embedHost)return;
-       IFrameAPI.createController(embedHost,{uri:trackUri,width:'100%',height:152},(embedController)=>{
-         controller=embedController;
-         controller.addListener('ready',()=>{
-           controllerReady=true;
-           const status=panel?.querySelector('.noir-audio-player-status');
-           if(status)status.remove();
-           if(requestPlay){
-             try{controller.play();}catch(error){setState(false,'Press play in the Spotify player');}
-           }
-         });
-         controller.addListener('playback_started',()=>setState(true));
-         controller.addListener('playback_update',(event)=>{
-           const playing=!!event?.data&&!event.data.isPaused;
-           setState(playing);
-         });
-       });
-     };
-     document.head.appendChild(script);
-   };
+   buildPanel();
    scoreButton.addEventListener('click',()=>{
-     if(isPlaying)pause();
-     else play();
+     const open=scoreButton.getAttribute('aria-expanded')!=='true';
+     setOpen(open);
    });
-   setState(false);
-   initialiseSpotify();
+   setOpen(false);
+   window.addEventListener('pagehide',()=>{if(frame)frame.src='about:blank';},{once:true});
  }
 
 
