@@ -1921,3 +1921,20 @@ a:hover{color:#9d83e9}
     transform:none!important;
   }
 }
+
+/* Straight-right Loki arrow: keep it level and fly only along the horizontal axis */
+.noir-hero.gotham-hero .noir-enter-arrow{
+  transform:translate3d(0,0,0) rotate(0deg) scale(1)!important;
+}
+.noir-hero.gotham-hero .noir-enter:hover .noir-enter-arrow,
+.noir-hero.gotham-hero .noir-enter:focus-visible .noir-enter-arrow{
+  transform:translate3d(0,0,0) rotate(0deg) scale(1)!important;
+  animation:loki-arrow-flight-straight .82s cubic-bezier(.2,.72,.2,1) both;
+}
+@keyframes loki-arrow-flight-straight{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
+  32%{transform:translate3d(8px,0,10px) rotate(0deg) scale(1.14);opacity:1}
+  58%{transform:translate3d(17px,0,18px) rotate(0deg) scale(.9);opacity:.08}
+  72%{transform:translate3d(0,0,0) rotate(0deg) scale(.9);opacity:0}
+  100%{transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1}
+}
