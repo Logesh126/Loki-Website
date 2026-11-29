@@ -24,7 +24,7 @@
   <title>Logesh | Product Designer & UI/UX Designer in India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=left-stack-20261128">
+  <link rel="stylesheet" href="style.css?v=loki-bg-final-20261129">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://logeshms.vercel.app/#person","name":"Logesh","alternateName":"M.S. Logesh","jobTitle":"Product Designer and UI/UX Designer","description":"Product Designer specialising in SaaS products, UX, design systems and brand identity.","url":"https://logeshms.vercel.app/","image":"https://logeshms.vercel.app/asset-0545.jpg","sameAs":["https://www.behance.net/logeshms","https://www.linkedin.com/in/logeshms","https://www.instagram.com/Loki_design1/"],"knowsAbout":["Product design","UI/UX design","User experience design","SaaS design","UX research","Design systems","Information architecture","Prototyping","Branding","Visual design"]}</script>
   <style id="loader-critical">
   html.loader-active,html.loader-active body{overflow:hidden!important;background:#09090d!important}
@@ -414,4 +414,10 @@
  clock();setInterval(clock,60000);
 })();
 </script>
+
+<script>
+(()=>{const hero=document.querySelector('.noir-hero');if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='loki-energy-canvas';c.setAttribute('aria-hidden','true');hero.appendChild(c);const x=c.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,1.5),pts=[],raf=0;const resize=()=>{w=hero.clientWidth;h=hero.clientHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(dpr,0,0,dpr,0,0)};const move=e=>{const r=hero.getBoundingClientRect();pts.push({x:e.clientX-r.left,y:e.clientY-r.top,life:1,seed:Math.random()*6.28});if(pts.length>90)pts.shift();if(!raf)draw()};function draw(){raf=requestAnimationFrame(draw);x.clearRect(0,0,w,h);for(let i=pts.length-1;i>=0;i--){const p=pts[i];p.life-=.012;if(p.life<=0){pts.splice(i,1);continue}const a=p.life*.45;x.beginPath();x.arc(p.x,p.y,2+7*(1-p.life),0,Math.PI*2);x.fillStyle='rgba(79,255,139,'+a*.22+')';x.shadowBlur=18;x.shadowColor='rgba(67,255,131,.8)';x.fill();x.beginPath();x.arc(p.x,p.y,1.3,0,Math.PI*2);x.fillStyle='rgba(179,255,197,'+a+')';x.fill();if(i>0){const q=pts[i-1];x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo((p.x+q.x)/2+Math.sin(p.seed)*12,(p.y+q.y)/2+Math.cos(p.seed)*12,q.x,q.y);x.strokeStyle='rgba(62,255,129,'+a*.22+')';x.lineWidth=2;x.stroke()}}if(!pts.length){cancelAnimationFrame(raf);raf=0}}hero.addEventListener('pointermove',move,{passive:true});addEventListener('resize',resize,{passive:true});resize()})();
+</script>
+<style>.loki-energy-canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}.noir-hero.gotham-hero .noir-content,.noir-hero.gotham-hero .noir-top,.noir-hero.gotham-hero .noir-side,.noir-hero.gotham-hero .noir-bottom{z-index:3;position:relative}.noir-hero.gotham-hero .noir-vignette{z-index:1}</style>
+
 </body></html>
