@@ -2132,3 +2132,34 @@ a:hover{color:#9d83e9}
   .noir-hero.gotham-hero .loki-helmet,
   .noir-hero.gotham-hero .loki-sceptre{opacity:1;filter:none;transform:none}
 }
+
+
+/* Final prop alignment: centred helmet, sceptre through the grip, fixed after reveal */
+.noir-hero.gotham-hero .loki-helmet{right:31.5%}
+.noir-hero.gotham-hero .loki-sceptre{right:13.5%}
+.noir-hero.gotham-hero .loki-grip{
+  position:absolute;
+  z-index:9;
+  width:20%;
+  height:13%;
+  right:10%;
+  top:58.5%;
+  overflow:visible;
+  opacity:0;
+  transform:translate3d(16px,4px,12px) scale(.9);
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.4));
+  animation:loki-prop-lock .82s .62s cubic-bezier(.16,.8,.18,1) forwards;
+}
+@media(max-width:760px){
+  .noir-hero.gotham-hero .loki-helmet{right:31.5%}
+  .noir-hero.gotham-hero .loki-sceptre{right:13.5%}
+  .noir-hero.gotham-hero .loki-grip{
+    width:21%;
+    height:14%;
+    right:10%;
+    top:56.5%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .noir-hero.gotham-hero .loki-grip{opacity:1;filter:none;transform:none;animation:none!important}
+}
