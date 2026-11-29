@@ -1546,3 +1546,7 @@ a:hover{color:#9d83e9}
   .noir-audio-player{right:5vw;bottom:96px;width:min(420px,90vw);min-width:0}
   .apple-music-embed-host{min-width:0}
 }
+
+/* Audio toggle loading feedback — player UI intentionally remains hidden. */
+.noir-audio-toggle[aria-busy="true"]{opacity:.68;cursor:progress;animation:loki-audio-loading 1s ease-in-out infinite alternate}
+@keyframes loki-audio-loading{to{box-shadow:0 0 22px rgba(157,131,233,.42)}}
