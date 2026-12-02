@@ -14,12 +14,17 @@ if(/packaging|package|label|box design/.test(s))return "Packaging & Labels";
 if(/newspaper|advertisement|advertising|\bad\b/.test(s))return "Advertisements";
 if(/product|mockup|product image/.test(s))return "Product & Catalogue Design";
 if(x.category==="UI/UX Design")return null;
+if(x.category==="Product & Catalogue Design")return "Product & Catalogue Design";
+if(x.category==="Packaging Design")return "Packaging & Labels";
+if(x.category==="Brand Identity")return "Logos & Branding";
+if(x.category==="Print & Stationery")return "Visiting Cards & Stationery";
+if(x.category==="Posters & Social Media"||x.category==="Social Media Design")return "Posters & Social Media";
 return "Other Graphics";
 }
 function projectName(p){return ({ciphermutex:"CipherMutex",marsforce:"MarsForce",mukkani:"Mukkani",nesswa:"Nesswa",pebblezapp:"Pebblezapp","v-study-global":"V Study Global","vyess-fms":"Vyess FMS","varunan-drone":"Varunan Drone",other:"Personal & Other"})[p]||p}
 function imgSrc(file){return ASSET_BASE+encodeURIComponent(file).replace(/%2F/g,"/")}
-function render(reset=false){if(reset){visible=0;$("#gallery").innerHTML=""}const slice=filtered.slice(visible,visible+PAGE);if(!slice.length&&visible===0){$("#gallery").innerHTML='<div class="loading">No designs match this search.</div>'}
-for(const x of slice){const card=document.createElement("article");card.className="card";card.tabIndex=0;card.innerHTML='<div class="card-media"><img loading="lazy" decoding="async" alt=""></div><div class="card-info"><div style="min-width:0"><div class="card-title"></div><div class="card-project"></div></div><span class="card-type"></span></div>';const im=card.querySelector("img");im.src=imgSrc(x.pages[0]);im.alt=clean(x.name);card.querySelector(".card-title").textContent=clean(x.name);card.querySelector(".card-project").textContent=projectName(x.project);card.querySelector(".card-type").textContent=x.kind.replace(" & Social Media","");card.addEventListener("click",()=>openViewer(visible+slice.indexOf(x)));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openViewer(visible+slice.indexOf(x))}});$("#gallery").append(card)}
+function render(reset=false){if(reset){visible=0;$("#gallery").innerHTML=""}const start=visible;const slice=filtered.slice(start,start+PAGE);if(!slice.length&&visible===0){$("#gallery").innerHTML='<div class="loading">No designs match this search.</div>'}
+for(const x of slice){const card=document.createElement("article");card.className="card";card.tabIndex=0;card.innerHTML='<div class="card-media"><img loading="lazy" decoding="async" alt=""></div><div class="card-info"><div style="min-width:0"><div class="card-title"></div><div class="card-project"></div></div><span class="card-type"></span></div>';const im=card.querySelector("img");im.src=imgSrc(x.pages[0]);im.alt=clean(x.name);card.querySelector(".card-title").textContent=clean(x.name);card.querySelector(".card-project").textContent=projectName(x.project);card.querySelector(".card-type").textContent=x.kind.replace(" & Social Media","");card.addEventListener("click",()=>openViewer(start+slice.indexOf(x)));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openViewer(visible+slice.indexOf(x))}});$("#gallery").append(card)}
 visible+=slice.length;$("#load-more").hidden=visible>=filtered.length;$("#result-count").textContent=filtered.length.toLocaleString()+" designs";$("#all-count").textContent=all.length.toLocaleString()}
 function apply(){const active=$(".filter.active")?.dataset.filter||"All",q=$("#search").value.toLowerCase().trim();filtered=all.filter(x=>(active==="All"||x.kind===active)&&(!q||(x.name+" "+x.file+" "+projectName(x.project)+" "+x.kind).toLowerCase().includes(q)));render(true)}
 function openViewer(i){activeIndex=i;updateViewer();$("#viewer").classList.add("open");$("#viewer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
