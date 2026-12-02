@@ -21,6 +21,18 @@ if(x.category==="Print & Stationery")return "Visiting Cards & Stationery";
 if(x.category==="Posters & Social Media"||x.category==="Social Media Design")return "Posters & Social Media";
 return "Other Graphics";
 }
+function dedupeDesigns(items){
+const key=s=>(s||"").toLowerCase().replace(/\\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\\s+/g," ").trim();
+const rank=x=>{const f=(x.file||"").toLowerCase(),m=(x.source||"").match(/\\((\\d+)\\)/);return (/\\.(png|webp)$/i.test(f)?100000:0)+(m?Number(m[1])*100:0)+(f.endsWith(".pdf")?0:1)};
+const chosen=new Map();
+for(const x of items){
+const name=key(x.name);
+if((x.project==="other"&&name==="page2")||(x.project==="ciphermutex"&&["vector","logo"].includes(name)))continue;
+const id=x.project+"::"+name,old=chosen.get(id);
+if(!old||rank(x)>rank(old))chosen.set(id,x);
+}
+return [...chosen.values()];
+}
 function projectName(p){return ({ciphermutex:"CipherMutex",marsforce:"MarsForce",mukkani:"Mukkani",nesswa:"Nesswa",pebblezapp:"Pebblezapp","v-study-global":"V Study Global","vyess-fms":"Vyess FMS","varunan-drone":"Varunan Drone",other:"Personal & Other"})[p]||p}
 function imgSrc(file){return ASSET_BASE+encodeURIComponent(file).replace(/%2F/g,"/")}
 function render(reset=false){if(reset){visible=0;$("#gallery").innerHTML=""}const start=visible;const slice=filtered.slice(start,start+PAGE);if(!slice.length&&visible===0){$("#gallery").innerHTML='<div class="loading">No designs match this search.</div>'}
@@ -33,4 +45,4 @@ function closeViewer(){$("#viewer").classList.remove("open");$("#viewer").setAtt
 function move(n){activeIndex=(activeIndex+n+filtered.length)%filtered.length;updateViewer()}
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;$(".filter.active")?.classList.remove("active");b.classList.add("active");apply()});
 $("#search").addEventListener("input",apply);$("#load-more").addEventListener("click",()=>render());$("#viewer-close").addEventListener("click",closeViewer);$("#viewer-prev").addEventListener("click",()=>move(-1));$("#viewer-next").addEventListener("click",()=>move(1));$("#viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeViewer()});document.addEventListener("keydown",e=>{if(!$("#viewer").classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)});
-fetch(DATA_URL).then(r=>{if(!r.ok)throw Error("Archive data could not be loaded");return r.json()}).then(data=>{all=data.map(x=>({...x,kind:classify(x)})).filter(x=>x.kind&&x.pages?.length).sort((a,b)=>a.project.localeCompare(b.project));apply()}).catch(err=>{$("#gallery").innerHTML='<div class="loading">The archive could not load. Please refresh in a moment.</div>';$("#result-count").textContent="Archive unavailable";console.error(err)});
+fetch(DATA_URL).then(r=>{if(!r.ok)throw Error("Archive data could not be loaded");return r.json()}).then(data=>{all=dedupeDesigns(data).map(x=>({...x,kind:classify(x)})).filter(x=>x.kind&&x.pages?.length).sort((a,b)=>a.project.localeCompare(b.project));apply()}).catch(err=>{$("#gallery").innerHTML='<div class="loading">The archive could not load. Please refresh in a moment.</div>';$("#result-count").textContent="Archive unavailable";console.error(err)});
