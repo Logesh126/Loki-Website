@@ -140,3 +140,57 @@ h1,h2,h3,h4,h5,h6,
   font-family:"Raleway",sans-serif;
 }
 h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
+
+
+/* Ensure every display heading and editorial label uses Raleway */
+.eyebrow,.edition,
+.hero h1 em,.about h2 em,.contact-band h2 em{
+  font-family:"Raleway",sans-serif;
+}
+.hero h1 em,.about h2 em,.contact-band h2 em{
+  font-style:italic;
+  font-weight:500;
+}
+
+/* Responsive selected-collaborations marquee */
+.client-marquee{position:relative;overflow:hidden;margin-top:25px}
+.client-marquee .client-list{margin-top:0}
+.client-list-clone{display:none}
+@media(max-width:650px){
+  .client-marquee{
+    display:flex;
+    width:calc(100% + 12vw);
+    margin-left:-6vw;
+    overflow:hidden;
+    gap:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  }
+  .client-marquee .client-list{
+    display:flex;
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    align-items:center;
+    gap:28px;
+    margin:0;
+    padding:12px 14px;
+    white-space:nowrap;
+    font-size:18px;
+    line-height:1.2;
+  }
+  .client-marquee .client-list-clone{display:flex}
+  .client-marquee .client-list span{flex:none}
+  .client-marquee .client-list:first-child{
+    animation:collaboration-marquee 28s linear infinite;
+  }
+  .client-marquee:active .client-list:first-child,
+  .client-marquee:active .client-list-clone{animation-play-state:paused}
+}
+@keyframes collaboration-marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .client-marquee .client-list{animation:none!important}
+}
