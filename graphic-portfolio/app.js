@@ -1,0 +1,31 @@
+const DATA_URL="https://raw.githubusercontent.com/Logesh126/Loki-Website/main/gallery-data.json";
+const ASSET_BASE="https://raw.githubusercontent.com/Logesh126/Loki-Website/main/";
+const $=s=>document.querySelector(s);
+let all=[],filtered=[],visible=0,activeIndex=0;const PAGE=48;
+const clean=s=>(s||"").replace(/\.pdf$/i,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+function classify(x){const s=(x.name+" "+x.file).toLowerCase();
+if(/visiting card|business card|letterhead|letter head|envelope|invoice|quotation|certificate|id card/.test(s))return "Visiting Cards & Stationery";
+if(/brochure|catalogue|catalog/.test(s))return "Brochures & Catalogues";
+if(/banner|flex|hoarding|standee|backdrop/.test(s))return "Banners & Flex";
+if(/carousel|carousal/.test(s))return "Social Media Carousels";
+if(/poster|instagram post|facebook post|social media post|greeting|festival/.test(s))return "Posters & Social Media";
+if(/logo|branding|brand identity|identity/.test(s))return "Logos & Branding";
+if(/packaging|package|label|box design/.test(s))return "Packaging & Labels";
+if(/newspaper|advertisement|advertising|\bad\b/.test(s))return "Advertisements";
+if(/product|mockup|product image/.test(s))return "Product & Catalogue Design";
+if(x.category==="UI/UX Design")return null;
+return "Other Graphics";
+}
+function projectName(p){return ({ciphermutex:"CipherMutex",marsforce:"MarsForce",mukkani:"Mukkani",nesswa:"Nesswa",pebblezapp:"Pebblezapp","v-study-global":"V Study Global","vyess-fms":"Vyess FMS","varunan-drone":"Varunan Drone",other:"Personal & Other"})[p]||p}
+function imgSrc(file){return ASSET_BASE+encodeURIComponent(file).replace(/%2F/g,"/")}
+function render(reset=false){if(reset){visible=0;$("#gallery").innerHTML=""}const slice=filtered.slice(visible,visible+PAGE);if(!slice.length&&visible===0){$("#gallery").innerHTML='<div class="loading">No designs match this search.</div>'}
+for(const x of slice){const card=document.createElement("article");card.className="card";card.tabIndex=0;card.innerHTML='<div class="card-media"><img loading="lazy" decoding="async" alt=""></div><div class="card-info"><div style="min-width:0"><div class="card-title"></div><div class="card-project"></div></div><span class="card-type"></span></div>';const im=card.querySelector("img");im.src=imgSrc(x.pages[0]);im.alt=clean(x.name);card.querySelector(".card-title").textContent=clean(x.name);card.querySelector(".card-project").textContent=projectName(x.project);card.querySelector(".card-type").textContent=x.kind.replace(" & Social Media","");card.addEventListener("click",()=>openViewer(visible+slice.indexOf(x)));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openViewer(visible+slice.indexOf(x))}});$("#gallery").append(card)}
+visible+=slice.length;$("#load-more").hidden=visible>=filtered.length;$("#result-count").textContent=filtered.length.toLocaleString()+" designs";$("#all-count").textContent=all.length.toLocaleString()}
+function apply(){const active=$(".filter.active")?.dataset.filter||"All",q=$("#search").value.toLowerCase().trim();filtered=all.filter(x=>(active==="All"||x.kind===active)&&(!q||(x.name+" "+x.file+" "+projectName(x.project)+" "+x.kind).toLowerCase().includes(q)));render(true)}
+function openViewer(i){activeIndex=i;updateViewer();$("#viewer").classList.add("open");$("#viewer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function updateViewer(){const x=filtered[activeIndex];if(!x)return;$("#viewer-image").src=imgSrc(x.pages[0]);$("#viewer-image").alt=clean(x.name);$("#viewer-category").textContent=x.kind.toUpperCase();$("#viewer-title").textContent=clean(x.name);$("#viewer-project").textContent=projectName(x.project)+" · "+(x.source||"");$("#viewer-counter").textContent=(activeIndex+1)+" / "+filtered.length}
+function closeViewer(){$("#viewer").classList.remove("open");$("#viewer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function move(n){activeIndex=(activeIndex+n+filtered.length)%filtered.length;updateViewer()}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;$(".filter.active")?.classList.remove("active");b.classList.add("active");apply()});
+$("#search").addEventListener("input",apply);$("#load-more").addEventListener("click",()=>render());$("#viewer-close").addEventListener("click",closeViewer);$("#viewer-prev").addEventListener("click",()=>move(-1));$("#viewer-next").addEventListener("click",()=>move(1));$("#viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeViewer()});document.addEventListener("keydown",e=>{if(!$("#viewer").classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)});
+fetch(DATA_URL).then(r=>{if(!r.ok)throw Error("Archive data could not be loaded");return r.json()}).then(data=>{all=data.map(x=>({...x,kind:classify(x)})).filter(x=>x.kind&&x.pages?.length).sort((a,b)=>a.project.localeCompare(b.project));apply()}).catch(err=>{$("#gallery").innerHTML='<div class="loading">The archive could not load. Please refresh in a moment.</div>';$("#result-count").textContent="Archive unavailable";console.error(err)});
