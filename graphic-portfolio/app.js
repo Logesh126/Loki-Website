@@ -22,8 +22,8 @@ if(x.category==="Posters & Social Media"||x.category==="Social Media Design")ret
 return "Other Graphics";
 }
 function dedupeDesigns(items){
-const key=s=>(s||"").toLowerCase().replace(/\\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\\s+/g," ").trim();
-const rank=x=>{const f=(x.file||"").toLowerCase(),m=(x.source||"").match(/\\((\\d+)\\)/);return (/\\.(png|webp)$/i.test(f)?100000:0)+(m?Number(m[1])*100:0)+(f.endsWith(".pdf")?0:1)};
+const key=s=>(s||"").toLowerCase().replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+const rank=x=>{const f=(x.file||"").toLowerCase(),m=(x.source||"").match(/\((\d+)\)/);return (/\.(png|webp)$/i.test(f)?100000:0)+(m?Number(m[1])*100:0)+(f.endsWith(".pdf")?0:1)};
 const chosen=new Map();
 for(const x of items){
 const name=key(x.name);
