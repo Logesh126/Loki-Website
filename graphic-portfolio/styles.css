@@ -194,3 +194,10 @@ h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){
   .client-marquee .client-list{animation:none!important}
 }
+
+@media(max-width:650px){
+  .client-marquee .client-list,
+  .client-marquee .client-list-clone{
+    animation:collaboration-marquee 28s linear infinite;
+  }
+}
