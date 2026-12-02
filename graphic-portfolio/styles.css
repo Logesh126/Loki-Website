@@ -130,3 +130,13 @@ footer{padding:28px var(--space-page);font-size:10px}
   .filter{font-size:11px;padding:7px 9px}
   .gallery{gap:16px 9px}
 }
+
+
+/* Raleway display typography for all titles and section headings */
+h1,h2,h3,h4,h5,h6,
+.hero h1,.archive-head h2,.about h2,.contact-band h2,
+.card-title,.client-list,.wordmark,
+.archive-head,.about-label,.viewer-meta h3{
+  font-family:"Raleway",sans-serif;
+}
+h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
