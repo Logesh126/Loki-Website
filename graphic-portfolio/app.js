@@ -4,6 +4,10 @@ const $=s=>document.querySelector(s);
 let all=[],filtered=[],visible=0,activeIndex=0;const PAGE=48;
 const clean=s=>(s||"").replace(/\.pdf$/i,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
 function classify(x){const s=(x.name+" "+x.file).toLowerCase();
+/* Explicit archive corrections confirmed against the source gallery */
+if(x.project==="pebblezapp"&&x.source==="PebbleZapp (4).zip"&&/^PC\s*(1[1-9]|20)$/i.test(x.name.trim()))return "Brochures & Catalogues";
+if(x.project==="other"&&x.source==="Uploaded image"&&x.file==="image.png")return "Logos & Branding";
+if(x.project==="ciphermutex"&&x.source==="Ciphermutex (16).zip"&&/^(VCF|VCB)$/i.test(x.name.trim()))return "Visiting Cards & Stationery";
 if(/visiting card|business card|letterhead|letter head|envelope|invoice|quotation|certificate|id card/.test(s))return "Visiting Cards & Stationery";
 if(/brochure|catalogue|catalog/.test(s))return "Brochures & Catalogues";
 if(/banner|flex|hoarding|standee|backdrop/.test(s))return "Banners & Flex";
