@@ -27,16 +27,15 @@ if(x.category==="Posters & Social Media"||x.category==="Social Media Design")ret
 return "Other Graphics";
 }
 function dedupeDesigns(items){
-const key=s=>(s||"").toLowerCase().replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
-const rank=x=>{const f=(x.file||"").toLowerCase(),m=(x.source||"").match(/\((\d+)\)/);return (/\.(png|webp)$/i.test(f)?100000:0)+(m?Number(m[1])*100:0)+(f.endsWith(".pdf")?0:1)};
-const chosen=new Map();
-for(const x of items){
-const name=key(x.name);
-if((x.project==="other"&&name==="page2")||(x.project==="ciphermutex"&&["vector","logo"].includes(name)))continue;
-const id=x.project+"::"+name,old=chosen.get(id);
-if(!old||rank(x)>rank(old))chosen.set(id,x);
-}
-return [...chosen.values()];
+/* Keep every distinct source file. Different exports (PDF/PNG) and revisions
+   can share a title but are still separate portfolio pieces. */
+const seen=new Set();
+return items.filter(x=>{
+const id=[x.project,x.source,x.file,(x.pages||[]).join("|")].join("::");
+if(seen.has(id))return false;
+seen.add(id);
+return true;
+});
 }
 function projectName(p){return ({ciphermutex:"CipherMutex",marsforce:"MarsForce",mukkani:"Mukkani",nesswa:"Nesswa",pebblezapp:"Pebblezapp","v-study-global":"V Study Global","vyess-fms":"Vyess FMS","varunan-drone":"Varunan Drone",other:"Personal & Other"})[p]||p}
 function imgSrc(file){return ASSET_BASE+encodeURIComponent(file).replace(/%2F/g,"/")}
