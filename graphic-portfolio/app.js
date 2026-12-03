@@ -63,8 +63,8 @@ const lanes=[...document.querySelectorAll(".showcase-track")];
 if(!lanes.length)return;
 const kinds=[...new Set(items.map(x=>x.kind))],groups=kinds.map(k=>items.filter(x=>x.kind===k));
 const mixed=[];let added=true;
-while(added&&mixed.length<40){added=false;for(const group of groups){if(group.length&&mixed.length<40){mixed.push(group.shift());added=true}}}
-const split=[mixed.slice(0,20),mixed.slice(20,40)];
+while(added&&mixed.length<30){added=false;for(const group of groups){if(group.length&&mixed.length<30){mixed.push(group.shift());added=true}}}
+const split=[mixed.slice(0,15),mixed.slice(15,30)];
 lanes.forEach((lane,i)=>{
 const cards=split[i]||[];
 const makeCard=(x,n)=>{const figure=document.createElement("figure");figure.className="showcase-tile";const img=document.createElement("img");img.src=imgSrc(x.pages[0]);img.alt=clean(x.name)+" — "+projectName(x.project);img.loading=n<cards.length?"eager":"lazy";img.decoding="async";figure.append(img);return figure};
