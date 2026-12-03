@@ -54,7 +54,7 @@ body{
 .search{min-height:42px;padding:9px 14px}
 .search input{font-size:14px}
 .results-line{margin:23px 0 26px}
-.gallery{gap:clamp(16px,2vw,28px)}
+.gallery{gap:12px 12px}
 .card-media{border-radius:3px}
 .card-info{padding:13px 2px 10px;gap:12px}
 .card-title{font-size:15px;line-height:1.25;letter-spacing:.005em}
@@ -82,7 +82,7 @@ footer{padding:28px var(--space-page);font-size:10px}
 .viewer-meta h3{font-size:20px;letter-spacing:.005em}
 .viewer-meta p{font-size:11px}
 @media(max-width:1050px){
-  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
   .toolbar{gap:18px}
 }
 @media(max-width:650px){
@@ -107,7 +107,7 @@ footer{padding:28px var(--space-page);font-size:10px}
   .filter{font-size:12px;padding:8px 11px}
   .search{min-width:0;min-height:42px}
   .results-line{font-size:8px;letter-spacing:.1em;margin:18px 0}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
   .card-info{padding-top:10px;gap:7px}
   .card-title{font-size:13px}
   .card-project,.card-type{font-size:8px;letter-spacing:.04em}
@@ -128,7 +128,7 @@ footer{padding:28px var(--space-page);font-size:10px}
   .hero h1{font-size:56px}
   .archive-note{font-size:10px}
   .filter{font-size:11px;padding:7px 9px}
-  .gallery{gap:16px 9px}
+  .gallery{gap:9px 7px}
 }
 
 
