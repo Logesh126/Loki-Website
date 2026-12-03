@@ -201,3 +201,37 @@ h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
     animation:collaboration-marquee 28s linear infinite;
   }
 }
+
+
+/* Mobile hamburger navigation */
+.menu-toggle{display:none}
+.menu-contact{display:none}
+@media(max-width:650px){
+  .topbar{position:relative;z-index:15}
+  .menu-toggle{
+    width:42px;height:42px;padding:10px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+    border:1px solid #4b4656;border-radius:50%;background:transparent;color:var(--text);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .menu-toggle span{
+    display:block;width:17px;height:1.5px;background:var(--text);border-radius:2px;
+    transition:transform .22s ease,opacity .18s ease;
+  }
+  .topbar nav{
+    display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;
+    padding:18px 6vw 22px;background:rgba(9,9,13,.98);
+    border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;
+    gap:0;box-shadow:0 18px 28px rgba(0,0,0,.28);
+  }
+  .topbar.menu-open nav{display:flex}
+  .topbar nav a{padding:15px 2px;font-size:15px;border-bottom:1px solid var(--line)}
+  .topbar nav .menu-contact{display:block;color:var(--lime);border-bottom:0;padding-bottom:5px}
+  .topbar>.contact{display:none}
+  .topbar.menu-open .menu-toggle span:first-child{transform:translateY(6.5px) rotate(45deg)}
+  .topbar.menu-open .menu-toggle span:nth-child(2){opacity:0}
+  .topbar.menu-open .menu-toggle span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-toggle span{transition:none}
+}
