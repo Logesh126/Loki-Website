@@ -236,3 +236,29 @@ h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){
   .menu-toggle span{transition:none}
 }
+
+
+/* Mixed-work visual showcase marquee */
+.showcase{padding:44px 0 74px;overflow:hidden;border-bottom:1px solid var(--line);background:#0c0b11}
+.showcase-head{padding:0 8vw 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.showcase-head>span:last-child{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted)}
+.showcase-head b{color:var(--lime);font-size:14px;margin-left:8px}
+.showcase-lane{overflow:hidden;width:100%;margin:0 0 12px;position:relative}
+.showcase-lane:last-child{margin-bottom:0}
+.showcase-track{display:flex;align-items:stretch;gap:12px;width:max-content;animation:showcase-scroll 72s linear infinite}
+.showcase-lane.reverse .showcase-track{animation-name:showcase-scroll-reverse;animation-duration:82s}
+.showcase-lane:hover .showcase-track{animation-play-state:paused}
+.showcase-tile{width:clamp(130px,17vw,230px);height:clamp(160px,22vw,290px);flex:none;overflow:hidden;border:1px solid #292631;border-radius:3px;background:#17151e}
+.showcase-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .5s ease;filter:saturate(.9)}
+.showcase-tile:hover img{transform:scale(1.06);filter:saturate(1.12)}
+@keyframes showcase-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes showcase-scroll-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:650px){
+ .showcase{padding:30px 0 48px}
+ .showcase-head{padding:0 6vw 18px}
+ .showcase-head>span:last-child{font-size:7px}
+ .showcase-track{gap:9px;animation-duration:58s}
+ .showcase-lane.reverse .showcase-track{animation-duration:66s}
+ .showcase-tile{width:clamp(112px,34vw,155px);height:clamp(140px,43vw,195px)}
+}
+@media(prefers-reduced-motion:reduce){.showcase-track{animation:none!important}}
