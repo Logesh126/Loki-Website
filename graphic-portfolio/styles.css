@@ -226,6 +226,7 @@ h1,h2,h3,h4,h5,h6{font-weight:700;letter-spacing:-.035em}
   }
   .topbar.menu-open nav{display:flex}
   .topbar nav a{padding:15px 2px;font-size:15px;border-bottom:1px solid var(--line)}
+  .topbar nav a:nth-child(2){display:block}
   .topbar nav .menu-contact{display:block;color:var(--lime);border-bottom:0;padding-bottom:5px}
   .topbar>.contact{display:none}
   .topbar.menu-open .menu-toggle span:first-child{transform:translateY(6.5px) rotate(45deg)}
