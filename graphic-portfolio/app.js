@@ -50,4 +50,12 @@ function closeViewer(){$("#viewer").classList.remove("open");$("#viewer").setAtt
 function move(n){activeIndex=(activeIndex+n+filtered.length)%filtered.length;updateViewer()}
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;$(".filter.active")?.classList.remove("active");b.classList.add("active");apply()});
 $("#search").addEventListener("input",apply);$("#load-more").addEventListener("click",()=>render());$("#viewer-close").addEventListener("click",closeViewer);$("#viewer-prev").addEventListener("click",()=>move(-1));$("#viewer-next").addEventListener("click",()=>move(1));$("#viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeViewer()});document.addEventListener("keydown",e=>{if(!$("#viewer").classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)});
+
+const menuToggle=$("#menu-toggle"),topbar=document.querySelector(".topbar");
+function closeMenu(){topbar.classList.remove("menu-open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation menu")}
+menuToggle.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")!=="true";topbar.classList.toggle("menu-open",open);menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")});
+$("#mobile-nav").addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){closeMenu();menuToggle.focus()}});
+window.addEventListener("resize",()=>{if(window.innerWidth>650)closeMenu()});
+
 fetch(DATA_URL).then(r=>{if(!r.ok)throw Error("Archive data could not be loaded");return r.json()}).then(data=>{all=dedupeDesigns(data).map(x=>({...x,kind:classify(x)})).filter(x=>x.kind&&x.pages?.length).sort((a,b)=>a.project.localeCompare(b.project));apply()}).catch(err=>{$("#gallery").innerHTML='<div class="loading">The archive could not load. Please refresh in a moment.</div>';$("#result-count").textContent="Archive unavailable";console.error(err)});
