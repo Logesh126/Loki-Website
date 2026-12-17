@@ -1207,3 +1207,10 @@ body{background:#07070b}
 .poster-frame{background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
 .poster-frame:before{display:none!important}
 .samurai-poster-art{filter:drop-shadow(0 22px 42px rgba(0,0,0,.2));object-fit:contain}
+
+
+/* Temporary clean hero: remove the Samurai artwork while the Loki artwork is prepared. */
+.samurai-poster-scene{display:none!important}
+.universe-hero{background:#09090d!important}
+.universe-hero:before{background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.045),transparent 48%),linear-gradient(180deg,#0b0b10 0%,#09090d 100%)!important}
+.universe-copy{margin-top:auto!important}
